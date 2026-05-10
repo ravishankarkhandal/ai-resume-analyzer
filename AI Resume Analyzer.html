@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="./AI Resume Analyzer_files/style.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <div class="header">
+    <div class="badge">⚡ AI Powered</div>
+    <h1>Resume Analyzer</h1>
+    <p>Apna resume paste karo — AI detailed feedback dega</p>
+  </div>
+
+  <!-- ========== INPUT SECTION ========== -->
+  <div class="container" id="inputSection">
+
+    <div class="card">
+      <label>📋 Apna Resume Yahan Paste Karein</label>
+      <textarea id="resumeText" placeholder="Pura resume copy karke yahan paste karo — Name, Experience, Skills, Education sab kuch...">      </textarea>
+    </div>
+
+    <div class="row">
+      <input id="jobTitle" type="text" placeholder="🎯 Target Job Title (e.g. Software Engineer)">
+      <input id="company" type="text" placeholder="🏢 Company Name (optional)">
+    </div>
+
+    <button class="btn-analyze" onclick="analyzeResume()">
+      Analyze Resume →
+    </button>
+
+  </div>
+
+  <!-- ========== LOADING SECTION ========== -->
+  <div class="container" id="loadingSection" style="display:none;">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Resume analyze ho raha hai...</p>
+    </div>
+  </div>
+
+  <!-- ========== ERROR SECTION ========== -->
+  <div class="container" id="errorSection" style="display:none;">
+    <div class="error-card">
+      <p id="errorMsg"></p>
+      <button class="btn-reset" onclick="resetApp()">← Dobara Try Karein</button>
+    </div>
+  </div>
+
+  <!-- ========== RESULTS SECTION ========== -->
+  <div class="container" id="resultsSection" style="display:none;">
+
+    <!-- Score Cards -->
+    <div class="score-grid" id="scoreGrid"></div>
+
+    <!-- Summary -->
+    <div class="card" id="summaryCard"></div>
+
+    <!-- ATS Bars -->
+    <div class="card" id="atsCard"></div>
+
+    <!-- Strengths -->
+    <div class="card" id="strengthsCard"></div>
+
+    <!-- Weaknesses -->
+    <div class="card" id="weaknessCard"></div>
+
+    <!-- Suggestions -->
+    <div class="card" id="suggestionsCard"></div>
+
+    <!-- Keywords -->
+    <div class="card" id="keywordsCard"></div>
+
+    <button class="btn-reset" onclick="resetApp()">← Naya Resume Analyze Karein</button>
+
+  </div>
+
+  <script src="./AI Resume Analyzer_files/script.js.download"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>

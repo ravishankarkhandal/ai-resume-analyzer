@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <div class="header">
+    <div class="badge">⚡ AI Powered</div>
+    <h1>Resume Analyzer</h1>
+    <p>Apna resume paste karo — AI detailed feedback dega</p>
+  </div>
+
+  <!-- ========== INPUT SECTION ========== -->
+  <div class="container" id="inputSection">
+
+    <div class="card">
+      <label>📋 Apna Resume Yahan Paste Karein</label>
+      <textarea 
+        id="resumeText" 
+        placeholder="Pura resume copy karke yahan paste karo — Name, Experience, Skills, Education sab kuch...">
+      </textarea>
+    </div>
+
+    <div class="row">
+      <input 
+        id="jobTitle" 
+        type="text" 
+        placeholder="🎯 Target Job Title (e.g. Software Engineer)" />
+      <input 
+        id="company" 
+        type="text" 
+        placeholder="🏢 Company Name (optional)" />
+    </div>
+
+    <button class="btn-analyze" onclick="analyzeResume()">
+      Analyze Resume →
+    </button>
+
+  </div>
+
+  <!-- ========== LOADING SECTION ========== -->
+  <div class="container" id="loadingSection" style="display:none;">
+    <div class="loading-card">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Resume analyze ho raha hai...</p>
+    </div>
+  </div>
+
+  <!-- ========== ERROR SECTION ========== -->
+  <div class="container" id="errorSection" style="display:none;">
+    <div class="error-card">
+      <p id="errorMsg"></p>
+      <button class="btn-reset" onclick="resetApp()">← Dobara Try Karein</button>
+    </div>
+  </div>
+
+  <!-- ========== RESULTS SECTION ========== -->
+  <div class="container" id="resultsSection" style="display:none;">
+
+    <!-- Score Cards -->
+    <div class="score-grid" id="scoreGrid"></div>
+
+    <!-- Summary -->
+    <div class="card" id="summaryCard"></div>
+
+    <!-- ATS Bars -->
+    <div class="card" id="atsCard"></div>
+
+    <!-- Strengths -->
+    <div class="card" id="strengthsCard"></div>
+
+    <!-- Weaknesses -->
+    <div class="card" id="weaknessCard"></div>
+
+    <!-- Suggestions -->
+    <div class="card" id="suggestionsCard"></div>
+
+    <!-- Keywords -->
+    <div class="card" id="keywordsCard"></div>
+
+    <button class="btn-reset" onclick="resetApp()">← Naya Resume Analyze Karein</button>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
